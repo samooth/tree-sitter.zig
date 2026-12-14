@@ -231,7 +231,7 @@ fn scanInner(
 }
 
 test "scanner: newline and blank lines" {
-    var valid_buf: [15]bool = [_]bool{true} ** 15;
+    var valid_buf: [15]bool = @as([15]bool, @splat(true));
     var state = ScanState.init(std.testing.allocator);
     defer state.deinit();
     const src = "- a\n\n- b\n";
@@ -248,7 +248,7 @@ test "scanner: newline and blank lines" {
 }
 
 test "scanner: indent and dedent levels" {
-    var valid_buf: [15]bool = [_]bool{true} ** 15;
+    var valid_buf: [15]bool = @as([15]bool, @splat(true));
     // Drive: NEWLINE after "# T", then line 1 indented.
     var state = ScanState.init(std.testing.allocator);
     defer state.deinit();
@@ -268,7 +268,7 @@ test "scanner: indent and dedent levels" {
 }
 
 test "scanner: nested dedent re-entry" {
-    var valid_buf: [15]bool = [_]bool{true} ** 15;
+    var valid_buf: [15]bool = @as([15]bool, @splat(true));
     var state = ScanState.init(std.testing.allocator);
     defer state.deinit();
     const src = "# Title\n  # Sub\n  - deep\n- two";

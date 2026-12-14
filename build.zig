@@ -102,7 +102,6 @@ pub fn build(b: *std.Build) void {
     const fuzz_exe = b.addExecutable(.{ .name = "fuzz", .root_module = fuzz_mod });
     const install_fuzz = b.addInstallArtifact(fuzz_exe, .{});
     const run_fuzz = b.addRunArtifact(fuzz_exe);
-    if (b.args) |args| run_fuzz.addArgs(args);
     run_fuzz.step.dependOn(&install_fuzz.step);
     fuzz_step.dependOn(&run_fuzz.step);
 
